@@ -1,0 +1,44 @@
+[
+  {
+    "id": "beer",
+    "name": "啤酒",
+    "icon": "🍺",
+    "sortOrder": 1,
+    "description": "国产啤酒、进口啤酒、精酿啤酒"
+  },
+  {
+    "id": "baijiu",
+    "name": "白酒",
+    "icon": "🍶",
+    "sortOrder": 2,
+    "description": "酱香、浓香、清香、兼香"
+  },
+  {
+    "id": "wine",
+    "name": "红酒",
+    "icon": "🍷",
+    "sortOrder": 3,
+    "description": "法国、澳洲、智利、意大利"
+  },
+  {
+    "id": "spirits",
+    "name": "洋酒",
+    "icon": "🥃",
+    "sortOrder": 4,
+    "description": "威士忌、白兰地、伏特加、利口酒"
+  },
+  {
+    "id": "snacks",
+    "name": "零食",
+    "icon": "🍿",
+    "sortOrder": 5,
+    "description": "坚果、肉脯、薯片"
+  },
+  {
+    "id": "food",
+    "name": "下酒菜",
+    "icon": "🥜",
+    "sortOrder": 6,
+    "description": "卤味、花生、毛豆、凤爪"
+  }
+]

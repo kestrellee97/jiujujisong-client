@@ -1,0 +1,83 @@
+<view class="page-container">
+  <!-- 顶部定位栏 -->
+  <view class="location-bar" bindtap="onTapLocation">
+    <view class="location-icon">📍</view>
+    <view class="location-info">
+      <text class="location-city">{{location.city || '定位中...'}}</text>
+      <text class="location-address ellipsis">{{location.address || '正在获取位置信息'}}</text>
+    </view>
+    <view class="location-arrow">▸</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <text class="icon-search">🔍</text>
+    <text class="placeholder">搜索酒类商品</text>
+  </view>
+
+  <!-- 仓库信息 -->
+  <view class="warehouse-info" wx:if="{{warehouse}}">
+    <view class="warehouse-name">🏪 {{warehouse.name}}</view>
+    <view class="warehouse-time">⏱ {{warehouse.estimatedTime || '约30分钟送达'}}</view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll" enhanced show-scrollbar="{{false}}">
+    <!-- 轮播Banner -->
+    <view class="banner-section">
+      <swiper 
+        class="banner-swiper"
+        indicator-dots
+        indicator-color="rgba(255,255,255,0.3)"
+        indicator-active-color="#D4A574"
+        autoplay
+        circular
+        interval="4000"
+      >
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <image class="banner-image" src="{{item.image}}" mode="aspectFill" bindtap="onTapBanner" data-item="{{item}}" />
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 分类快捷入口 -->
+    <view class="category-section">
+      <view class="category-grid">
+        <view 
+          class="category-item" 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          bindtap="goCategory"
+          data-id="{{item.id}}"
+        >
+          <view class="category-icon-wrap">
+            <text class="category-icon">{{item.icon}}</text>
+          </view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热销推荐 -->
+    <view class="section-header">
+      <text class="section-title">🔥 热销推荐</text>
+      <view class="section-more" bindtap="goCategory">
+        <text>查看更多</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 商品网格 -->
+    <view class="product-grid">
+      <view class="product-grid-item" wx:for="{{hotProducts}}" wx:key="_id">
+        <product-card product="{{item}}" bind:addcart="onAddCart" />
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{noMore && hotProducts.length > 0}}">— 已经到底了 —</view>
+  </scroll-view>
+
+  <!-- 底部购物车浮窗 -->
+  <cart-bar />
+</view>

@@ -1,0 +1,263 @@
+.product-page {
+  padding-bottom: 160rpx;
+}
+
+/* 商品轮播 */
+.product-swiper {
+  width: 100%;
+  height: 750rpx;
+  background: var(--color-bg-card);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品信息卡片 */
+.product-info {
+  margin: 24rpx;
+  padding: 28rpx;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  color: #D4A574;
+  font-weight: 700;
+}
+
+.product-price .price-symbol {
+  font-size: 28rpx;
+}
+
+.product-price .price-integer {
+  font-size: 52rpx;
+  line-height: 1;
+}
+
+.product-price .price-decimal {
+  font-size: 28rpx;
+}
+
+.product-original-price {
+  font-size: 26rpx;
+  color: #6B6B80;
+  text-decoration: line-through;
+  margin-left: 16rpx;
+}
+
+.product-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: block;
+  line-height: 1.4;
+}
+
+.product-spec {
+  font-size: 26rpx;
+  color: #A0A0B8;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.stock-info {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.stock-status {
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+}
+
+.stock-status.in-stock {
+  color: #4CAF50;
+}
+
+.stock-status.out-stock {
+  color: #F44336;
+}
+
+.stock-text {
+  font-size: 24rpx;
+  color: #A0A0B8;
+}
+
+/* 配送信息 */
+.delivery-info {
+  margin: 0 24rpx 24rpx;
+  padding: 24rpx 28rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.info-row + .info-row {
+  border-top: 1rpx solid var(--color-divider);
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #A0A0B8;
+  width: 80rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  flex: 1;
+}
+
+/* 商品描述 */
+.product-desc {
+  margin: 0 24rpx 24rpx;
+  padding: 28rpx;
+}
+
+.desc-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.desc-content {
+  font-size: 26rpx;
+  color: #A0A0B8;
+  line-height: 1.8;
+  margin-bottom: 16rpx;
+}
+
+.desc-item {
+  display: flex;
+  padding: 8rpx 0;
+}
+
+.desc-label {
+  font-size: 26rpx;
+  color: #6B6B80;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.desc-value {
+  font-size: 26rpx;
+  color: #A0A0B8;
+}
+
+/* 底部操作栏 */
+.product-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: #0F0F1E;
+  border-top: 1rpx solid var(--color-border);
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.bottom-left {
+  display: flex;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.bottom-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 0 16rpx;
+}
+
+.icon-text {
+  font-size: 40rpx;
+}
+
+.icon-label {
+  font-size: 20rpx;
+  color: #A0A0B8;
+  margin-top: 2rpx;
+}
+
+.cart-badge-small {
+  position: absolute;
+  top: -4rpx;
+  right: 0;
+  min-width: 28rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  text-align: center;
+  font-size: 18rpx;
+  color: #FFFFFF;
+  background: #F44336;
+  border-radius: 999rpx;
+  padding: 0 6rpx;
+}
+
+.bottom-right {
+  flex: 1;
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-add-cart {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #D4A574;
+  border: 2rpx solid #D4A574;
+  border-radius: 999rpx;
+}
+
+.btn-add-cart:active {
+  opacity: 0.8;
+}
+
+.btn-buy-now {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-radius: 999rpx;
+}
+
+.btn-buy-now:active {
+  opacity: 0.85;
+}

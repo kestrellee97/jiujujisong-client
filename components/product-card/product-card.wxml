@@ -1,0 +1,30 @@
+<view class="product-card" bindtap="onTapProduct">
+  <!-- 商品图片 -->
+  <view class="card-image-wrap">
+    <image 
+      class="card-image" 
+      src="{{product.image || product.images[0] || '/assets/icons/tab-home.png'}}" 
+      mode="aspectFill"
+      lazy-load
+    />
+    <view class="card-tag" wx:if="{{product.tag}}">{{product.tag}}</view>
+  </view>
+  
+  <!-- 商品信息 -->
+  <view class="card-info">
+    <text class="card-name ellipsis-2">{{product.name}}</text>
+    <text class="card-spec ellipsis">{{product.spec}}</text>
+    
+    <view class="card-bottom">
+      <view class="card-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-integer">{{priceInfo.integer}}</text>
+        <text class="price-decimal">.{{priceInfo.decimal}}</text>
+      </view>
+      
+      <view class="card-add-btn" catchtap="onAddCart">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+</view>

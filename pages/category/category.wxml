@@ -1,0 +1,70 @@
+<view class="category-page">
+  <!-- 左侧分类导航 -->
+  <scroll-view scroll-y class="category-nav" enhanced show-scrollbar="{{false}}">
+    <view 
+      class="nav-item {{activeCategory === item.id ? 'active' : ''}}"
+      wx:for="{{categoryList}}"
+      wx:key="id"
+      bindtap="onSelectCategory"
+      data-id="{{item.id}}"
+    >
+      <view class="nav-indicator" wx:if="{{activeCategory === item.id}}"></view>
+      <text class="nav-icon">{{item.icon}}</text>
+      <text class="nav-text">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 右侧商品区域 -->
+  <view class="category-content">
+    <!-- 排序栏 -->
+    <view class="sort-bar">
+      <view 
+        class="sort-item {{sortBy === 'default' ? 'active' : ''}}"
+        bindtap="onSort" data-sort="default"
+      >
+        <text>综合</text>
+      </view>
+      <view 
+        class="sort-item {{sortBy === 'sales' ? 'active' : ''}}"
+        bindtap="onSort" data-sort="sales"
+      >
+        <text>销量</text>
+      </view>
+      <view 
+        class="sort-item {{sortBy === 'price_asc' ? 'active' : ''}} {{sortBy === 'price_desc' ? 'active' : ''}}"
+        bindtap="onSort" data-sort="price"
+      >
+        <text>价格</text>
+        <text class="sort-arrow">{{sortBy === 'price_asc' ? '↑' : sortBy === 'price_desc' ? '↓' : '↕'}}</text>
+      </view>
+    </view>
+
+    <!-- 商品列表 -->
+    <scroll-view 
+      scroll-y 
+      class="product-list"
+      enhanced 
+      show-scrollbar="{{false}}"
+      bindscrolltolower="loadMore"
+    >
+      <view class="product-list-grid">
+        <view class="product-list-item" wx:for="{{products}}" wx:key="_id">
+          <product-card product="{{item}}" bind:addcart="onAddCart" />
+        </view>
+      </view>
+
+      <empty-state 
+        wx:if="{{!loading && products.length === 0}}" 
+        icon="🍺"
+        title="暂无商品"
+        desc="该分类暂时没有商品哦"
+      />
+
+      <view class="load-more" wx:if="{{loading}}">加载中...</view>
+      <view class="no-more" wx:if="{{noMore && products.length > 0}}">— 已经到底了 —</view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车 -->
+  <cart-bar />
+</view>

@@ -1,0 +1,31 @@
+<view class="coupon-card {{disabled ? 'disabled' : ''}} {{selected ? 'selected' : ''}}">
+  <!-- 左侧金额 -->
+  <view class="coupon-left">
+    <view class="coupon-amount">
+      <text class="amount-symbol">¥</text>
+      <text class="amount-value">{{coupon.discount / 100}}</text>
+    </view>
+    <text class="coupon-condition">满{{coupon.minAmount / 100}}元可用</text>
+  </view>
+  
+  <!-- 分割线 -->
+  <view class="coupon-divider">
+    <view class="divider-circle top"></view>
+    <view class="divider-line"></view>
+    <view class="divider-circle bottom"></view>
+  </view>
+  
+  <!-- 右侧信息 -->
+  <view class="coupon-right">
+    <text class="coupon-name">{{coupon.name}}</text>
+    <text class="coupon-scope">{{coupon.scopeText || '全场通用'}}</text>
+    <text class="coupon-expire">{{coupon.expireText}}</text>
+    
+    <view class="coupon-action" wx:if="{{!disabled}}" catchtap="onUse">
+      <text>{{actionText || '去使用'}}</text>
+    </view>
+    <view class="coupon-status-tag" wx:if="{{disabled}}">
+      <text>{{statusText || '已使用'}}</text>
+    </view>
+  </view>
+</view>

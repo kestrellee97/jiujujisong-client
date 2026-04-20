@@ -1,0 +1,244 @@
+.cart-page {
+  padding-bottom: 180rpx;
+}
+
+/* 仓库信息 */
+.cart-warehouse {
+  padding: 16rpx 24rpx;
+  background: rgba(212, 165, 116, 0.08);
+}
+
+.warehouse-text {
+  font-size: 24rpx;
+  color: #D4A574;
+}
+
+/* 全选栏 */
+.select-all-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #6B6B80;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  transition: all 0.2s;
+}
+
+.checkbox.checked {
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-color: #D4A574;
+}
+
+.check-icon {
+  font-size: 24rpx;
+  color: #1A1A2E;
+  font-weight: 700;
+}
+
+.select-all-text {
+  font-size: 28rpx;
+  color: #A0A0B8;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #6B6B80;
+  padding: 8rpx 16rpx;
+}
+
+/* 购物车列表 */
+.cart-list {
+  padding: 0 24rpx;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--color-divider);
+  position: relative;
+}
+
+.cart-item-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+.item-spec {
+  font-size: 22rpx;
+  color: #6B6B80;
+  margin-top: 6rpx;
+}
+
+.item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.item-price {
+  display: flex;
+  align-items: baseline;
+  color: #D4A574;
+  font-weight: 700;
+}
+
+.item-price .price-symbol {
+  font-size: 22rpx;
+}
+
+.item-price .price-value {
+  font-size: 32rpx;
+}
+
+/* 数量控制 */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-input);
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 56rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #FFFFFF;
+}
+
+.qty-btn.minus {
+  color: #A0A0B8;
+}
+
+.qty-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.qty-value {
+  width: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 0;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B6B80;
+  font-size: 24rpx;
+}
+
+/* 优惠券选择 */
+.coupon-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  background: var(--color-bg-card);
+  border-radius: 16rpx;
+}
+
+.coupon-label {
+  font-size: 28rpx;
+  color: #FFFFFF;
+}
+
+.coupon-right-area {
+  display: flex;
+  align-items: center;
+}
+
+.coupon-value {
+  font-size: 28rpx;
+  color: #D4A574;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.coupon-placeholder {
+  font-size: 26rpx;
+  color: #A0A0B8;
+  margin-right: 8rpx;
+}
+
+.arrow {
+  font-size: 28rpx;
+  color: #6B6B80;
+}
+
+/* 价格明细 */
+.price-detail {
+  margin: 16rpx 24rpx;
+  padding: 24rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #A0A0B8;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #FFFFFF;
+}
+
+.detail-value.discount {
+  color: #4CAF50;
+}
+
+.detail-row.total {
+  border-top: 1rpx solid var(--color-divider);
+  padding-top: 16rpx;
+  margin-top: 8rpx;
+}
+
+.total-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #D4A574;
+}

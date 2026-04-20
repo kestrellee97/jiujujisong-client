@@ -1,0 +1,122 @@
+<view class="page-container order-create-page">
+  <!-- 收货地址 -->
+  <view class="address-section card" bindtap="onSelectAddress">
+    <block wx:if="{{address}}">
+      <view class="address-info">
+        <view class="address-contact">
+          <text class="contact-name">{{address.name}}</text>
+          <text class="contact-phone">{{address.phone}}</text>
+        </view>
+        <text class="address-detail">{{address.fullAddress}}</text>
+      </view>
+    </block>
+    <view class="address-empty" wx:else>
+      <text class="add-address-text">+ 选择收货地址</text>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+
+  <!-- 配送时间 -->
+  <view class="delivery-section card">
+    <view class="section-title-row">
+      <text class="section-label">配送时间</text>
+    </view>
+    <view class="delivery-options">
+      <view 
+        class="delivery-option {{deliveryType === 'now' ? 'active' : ''}}"
+        bindtap="onDeliveryType" data-type="now"
+      >
+        <text class="option-title">立即配送</text>
+        <text class="option-desc">预计{{estimatedTime}}</text>
+      </view>
+      <view 
+        class="delivery-option {{deliveryType === 'schedule' ? 'active' : ''}}"
+        bindtap="onDeliveryType" data-type="schedule"
+      >
+        <text class="option-title">预约配送</text>
+        <text class="option-desc">选择时间</text>
+      </view>
+    </view>
+    
+    <!-- 预约时间选择 -->
+    <picker 
+      wx:if="{{deliveryType === 'schedule'}}" 
+      mode="multiSelector" 
+      range="{{scheduleRange}}"
+      value="{{scheduleIndex}}"
+      bindchange="onScheduleChange"
+    >
+      <view class="schedule-picker">
+        <text>{{scheduleText || '请选择配送时间'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 商品清单 -->
+  <view class="products-section card">
+    <view class="section-title-row">
+      <text class="section-label">商品清单</text>
+      <text class="product-count">共{{checkedItems.length}}件</text>
+    </view>
+    <view class="order-product-item" wx:for="{{checkedItems}}" wx:key="productId">
+      <image class="order-product-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="order-product-info">
+        <text class="product-name ellipsis">{{item.name}}</text>
+        <text class="product-spec">{{item.spec}}</text>
+        <view class="product-price-qty">
+          <text class="product-price">¥{{item.priceText}}</text>
+          <text class="product-qty">x{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="coupon-section card" bindtap="onSelectCoupon">
+    <text class="section-label">🎫 优惠券</text>
+    <view class="coupon-right">
+      <text class="coupon-value" wx:if="{{selectedCoupon}}">-¥{{couponDiscountText}}</text>
+      <text class="coupon-placeholder" wx:else>{{availableCouponCount > 0 ? '选择优惠券' : '暂无可用'}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="price-section card">
+    <view class="detail-row">
+      <text class="detail-label">商品金额</text>
+      <text class="detail-value">¥{{subtotalText}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{discountAmount > 0}}">
+      <text class="detail-label">优惠券抵扣</text>
+      <text class="detail-value discount">-¥{{discountText}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">配送费</text>
+      <text class="detail-value">{{deliveryFeeText}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-section card">
+    <text class="section-label">订单备注</text>
+    <input 
+      class="remark-input" 
+      placeholder="选填，请输入备注信息" 
+      placeholder-class="remark-placeholder"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="100"
+    />
+  </view>
+
+  <!-- 底部提交栏 -->
+  <price-bar 
+    totalAmount="{{totalAmount}}"
+    actionText="提交订单"
+    detailText="含配送费{{deliveryFeeText}}"
+    disabled="{{!address || submitting}}"
+    bind:action="onSubmit"
+  />
+</view>

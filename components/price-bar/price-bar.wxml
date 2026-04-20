@@ -1,0 +1,21 @@
+<view class="price-bar">
+  <view class="price-bar-inner">
+    <!-- 价格明细 -->
+    <view class="price-info">
+      <view class="price-main">
+        <text class="price-label">合计：</text>
+        <text class="price-symbol">¥</text>
+        <text class="price-amount">{{totalPrice}}</text>
+      </view>
+      <text class="price-detail" wx:if="{{detailText}}">{{detailText}}</text>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view 
+      class="price-action-btn {{disabled ? 'disabled' : ''}}" 
+      bindtap="onAction"
+    >
+      <text>{{actionText || '提交'}}</text>
+    </view>
+  </view>
+</view>

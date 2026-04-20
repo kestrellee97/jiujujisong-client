@@ -1,0 +1,74 @@
+<view class="page-container address-edit-page">
+  <view class="form-section">
+    <!-- 姓名 -->
+    <view class="form-item">
+      <text class="form-label">收货人</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入收货人姓名"
+        placeholder-class="form-placeholder"
+        value="{{form.name}}"
+        bindinput="onInput"
+        data-field="name"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input 
+        class="form-input" 
+        type="number"
+        placeholder="请输入手机号"
+        placeholder-class="form-placeholder"
+        value="{{form.phone}}"
+        bindinput="onInput"
+        data-field="phone"
+        maxlength="11"
+      />
+    </view>
+
+    <!-- 地址选择（腾讯地图选点） -->
+    <view class="form-item" bindtap="onChooseLocation">
+      <text class="form-label">所在地区</text>
+      <view class="form-input location-input">
+        <text class="{{form.region ? '' : 'form-placeholder'}}">
+          {{form.region || '点击选择地址'}}
+        </text>
+        <text class="location-icon">📍</text>
+      </view>
+    </view>
+
+    <!-- 门牌号 -->
+    <view class="form-item">
+      <text class="form-label">门牌号</text>
+      <input 
+        class="form-input" 
+        placeholder="楼号-门牌号，如1号楼101"
+        placeholder-class="form-placeholder"
+        value="{{form.detail}}"
+        bindinput="onInput"
+        data-field="detail"
+        maxlength="100"
+      />
+    </view>
+
+    <!-- 设为默认 -->
+    <view class="form-item switch-item">
+      <text class="form-label">设为默认地址</text>
+      <switch 
+        checked="{{form.isDefault}}" 
+        bindchange="onSwitchDefault"
+        color="#D4A574"
+      />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn-wrap">
+    <view class="btn-primary btn-block btn-save" bindtap="onSave">
+      <text>保存地址</text>
+    </view>
+  </view>
+</view>

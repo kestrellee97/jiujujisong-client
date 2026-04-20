@@ -1,0 +1,51 @@
+<view class="page-container coupon-page">
+  <!-- Tab -->
+  <view class="coupon-tabs">
+    <view 
+      class="tab-item {{activeTab === 'available' ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="available"
+    >
+      <text>可使用</text>
+      <view class="tab-line" wx:if="{{activeTab === 'available'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'used' ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="used"
+    >
+      <text>已使用</text>
+      <view class="tab-line" wx:if="{{activeTab === 'used'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'expired' ? 'active' : ''}}"
+      bindtap="onTabChange" data-tab="expired"
+    >
+      <text>已过期</text>
+      <view class="tab-line" wx:if="{{activeTab === 'expired'}}"></view>
+    </view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <view class="coupon-list">
+    <coupon-card 
+      wx:for="{{coupons}}" 
+      wx:key="_id"
+      coupon="{{item}}"
+      disabled="{{activeTab !== 'available'}}"
+      selected="{{item._id === selectedCouponId}}"
+      actionText="{{from === 'order' || from === 'cart' ? '选择' : '去使用'}}"
+      statusText="{{activeTab === 'used' ? '已使用' : '已过期'}}"
+      bind:use="onUseCoupon"
+    />
+  </view>
+
+  <empty-state 
+    wx:if="{{!loading && coupons.length === 0}}"
+    icon="🎫"
+    title="{{emptyTitle}}"
+    desc="{{emptyDesc}}"
+    actionText="{{activeTab === 'available' ? '去逛逛' : ''}}"
+    bind:action="goShopping"
+  />
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+</view>

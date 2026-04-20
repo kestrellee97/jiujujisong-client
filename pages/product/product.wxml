@@ -1,0 +1,90 @@
+<view class="page-container product-page">
+  <!-- 商品大图轮播 -->
+  <swiper 
+    class="product-swiper" 
+    indicator-dots 
+    indicator-color="rgba(255,255,255,0.3)"
+    indicator-active-color="#D4A574"
+    circular
+  >
+    <swiper-item wx:for="{{product.images}}" wx:key="*this">
+      <image class="product-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品基本信息 -->
+  <view class="product-info card">
+    <!-- 价格 -->
+    <view class="product-price-row">
+      <view class="product-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-integer">{{priceInfo.integer}}</text>
+        <text class="price-decimal">.{{priceInfo.decimal}}</text>
+      </view>
+      <text class="product-original-price" wx:if="{{product.originalPrice}}">¥{{originalPriceText}}</text>
+    </view>
+
+    <!-- 名称 -->
+    <text class="product-name">{{product.name}}</text>
+    <text class="product-spec">{{product.spec}}</text>
+
+    <!-- 标签 -->
+    <view class="product-tags" wx:if="{{product.tags && product.tags.length > 0}}">
+      <text class="tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <!-- 库存状态 -->
+    <view class="stock-info">
+      <text class="stock-status {{stockStatus === '有货' ? 'in-stock' : 'out-stock'}}">{{stockStatus}}</text>
+      <text class="stock-text" wx:if="{{product.stock > 0}}">库存 {{product.stock}} 件</text>
+    </view>
+  </view>
+
+  <!-- 配送信息 -->
+  <view class="delivery-info card">
+    <view class="info-row">
+      <text class="info-label">配送</text>
+      <text class="info-value">{{warehouse.name || '暂无配送服务'}} · {{warehouse.estimatedTime || '约30分钟'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">运费</text>
+      <text class="info-value">配送费¥5，满¥49免配送费</text>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="product-desc card">
+    <view class="desc-title">商品详情</view>
+    <view class="desc-content">
+      <text>{{product.description || '暂无描述'}}</text>
+    </view>
+    <!-- 品牌信息 -->
+    <view class="desc-item" wx:if="{{product.brand}}">
+      <text class="desc-label">品牌：</text>
+      <text class="desc-value">{{product.brand}}</text>
+    </view>
+    <view class="desc-item" wx:if="{{product.origin}}">
+      <text class="desc-label">产地：</text>
+      <text class="desc-value">{{product.origin}}</text>
+    </view>
+    <view class="desc-item" wx:if="{{product.alcohol}}">
+      <text class="desc-label">酒精度：</text>
+      <text class="desc-value">{{product.alcohol}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="product-bottom-bar">
+    <view class="bottom-left">
+      <view class="bottom-icon-btn" bindtap="goCart">
+        <text class="icon-text">🛒</text>
+        <text class="icon-label">购物车</text>
+        <view class="cart-badge-small" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+      </view>
+    </view>
+    <view class="bottom-right">
+      <view class="btn-add-cart" bindtap="addToCart">加入购物车</view>
+      <view class="btn-buy-now" bindtap="buyNow">立即购买</view>
+    </view>
+  </view>
+</view>

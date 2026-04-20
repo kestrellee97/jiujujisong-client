@@ -1,0 +1,112 @@
+<view class="page-container cart-page">
+  <block wx:if="{{cart.items.length > 0}}">
+    <!-- 仓库信息 -->
+    <view class="cart-warehouse" wx:if="{{warehouse}}">
+      <text class="warehouse-text">🏪 {{warehouse.name}} · {{warehouse.estimatedTime || '约30分钟送达'}}</text>
+    </view>
+
+    <!-- 全选栏 -->
+    <view class="select-all-bar">
+      <view class="checkbox {{isAllChecked ? 'checked' : ''}}" bindtap="onToggleAll">
+        <text class="check-icon">{{isAllChecked ? '✓' : ''}}</text>
+      </view>
+      <text class="select-all-text">全选</text>
+      <view class="spacer"></view>
+      <view class="clear-btn" bindtap="onClearCart">
+        <text>清空</text>
+      </view>
+    </view>
+
+    <!-- 商品列表 -->
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{cart.items}}" wx:key="productId">
+        <!-- 选中框 -->
+        <view class="checkbox {{item.checked ? 'checked' : ''}}" bindtap="onToggleItem" data-id="{{item.productId}}">
+          <text class="check-icon">{{item.checked ? '✓' : ''}}</text>
+        </view>
+
+        <!-- 商品图片 -->
+        <image class="cart-item-image" src="{{item.image}}" mode="aspectFill" bindtap="goProduct" data-id="{{item.productId}}" />
+
+        <!-- 商品信息 -->
+        <view class="cart-item-info">
+          <text class="item-name ellipsis-2">{{item.name}}</text>
+          <text class="item-spec">{{item.spec}}</text>
+          
+          <view class="item-bottom">
+            <view class="item-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.priceText}}</text>
+            </view>
+
+            <!-- 数量加减 -->
+            <view class="quantity-control">
+              <view class="qty-btn minus" bindtap="onMinus" data-id="{{item.productId}}">
+                <text>−</text>
+              </view>
+              <text class="qty-value">{{item.quantity}}</text>
+              <view class="qty-btn plus" bindtap="onPlus" data-id="{{item.productId}}">
+                <text>+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view class="delete-btn" bindtap="onDelete" data-id="{{item.productId}}">
+          <text>✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 优惠券 -->
+    <view class="coupon-select" bindtap="goSelectCoupon">
+      <text class="coupon-label">🎫 优惠券</text>
+      <view class="coupon-right-area">
+        <text class="coupon-value" wx:if="{{selectedCoupon}}">-¥{{discountText}}</text>
+        <text class="coupon-placeholder" wx:else>{{availableCouponCount > 0 ? availableCouponCount + '张可用' : '暂无可用'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 价格明细 -->
+    <view class="price-detail card">
+      <view class="detail-row">
+        <text class="detail-label">商品小计</text>
+        <text class="detail-value">¥{{subtotalText}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{discountAmount > 0}}">
+        <text class="detail-label">优惠</text>
+        <text class="detail-value discount">-¥{{discountText}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">配送费</text>
+        <text class="detail-value">{{deliveryFeeText}}</text>
+      </view>
+      <view class="detail-row total">
+        <text class="detail-label">合计</text>
+        <text class="detail-value total-price">¥{{totalText}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空购物车 -->
+  <empty-state 
+    wx:if="{{cart.items.length === 0}}"
+    icon="🛒"
+    title="购物车是空的"
+    desc="快去挑选心仪的酒品吧"
+    actionText="去逛逛"
+    bind:action="goShopping"
+  />
+
+  <!-- 底部结算栏 -->
+  <price-bar 
+    wx:if="{{cart.items.length > 0}}"
+    totalAmount="{{totalAmount}}"
+    actionText="去结算({{checkedCount}})"
+    detailText="{{deliveryFeeHint}}"
+    disabled="{{checkedCount === 0}}"
+    bind:action="onCheckout"
+  />
+</view>

@@ -1,0 +1,103 @@
+.order-card {
+  background: #1E2A4A;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #A0A0B8;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.order-products {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.product-scroll {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.product-thumb {
+  display: inline-block;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-right: 12rpx;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.thumb-image {
+  width: 100%;
+  height: 100%;
+}
+
+.product-count {
+  font-size: 24rpx;
+  color: #A0A0B8;
+  margin-left: 16rpx;
+  white-space: nowrap;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.total-label {
+  font-size: 24rpx;
+  color: #A0A0B8;
+}
+
+.total-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #D4A574;
+}
+
+.order-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  color: #1A1A2E;
+}
+
+.action-btn.secondary {
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  color: #A0A0B8;
+}
+
+.action-btn:active {
+  opacity: 0.8;
+}

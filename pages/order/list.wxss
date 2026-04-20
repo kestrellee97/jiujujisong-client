@@ -1,0 +1,51 @@
+.order-list-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 状态Tab */
+.status-tabs {
+  display: flex;
+  background: var(--color-bg-secondary);
+  padding: 0 16rpx;
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 26rpx;
+  color: #A0A0B8;
+}
+
+.tab-item.active .tab-text {
+  color: #D4A574;
+  font-weight: 600;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-radius: 4rpx;
+}
+
+/* 订单列表 */
+.order-scroll {
+  flex: 1;
+  padding: 16rpx 24rpx;
+}
+
+.order-list {
+  padding-bottom: 40rpx;
+}

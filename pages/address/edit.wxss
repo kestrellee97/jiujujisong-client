@@ -1,0 +1,63 @@
+.address-edit-page {
+  padding: 24rpx;
+}
+
+.form-section {
+  background: var(--color-bg-card);
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid var(--color-divider);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #FFFFFF;
+}
+
+.form-placeholder {
+  color: #6B6B80;
+  font-size: 28rpx;
+}
+
+.location-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.location-icon {
+  font-size: 32rpx;
+  margin-left: 8rpx;
+}
+
+.switch-item {
+  justify-content: space-between;
+}
+
+.save-btn-wrap {
+  margin-top: 48rpx;
+}
+
+.btn-save {
+  text-align: center;
+  padding: 28rpx;
+  font-size: 32rpx;
+}

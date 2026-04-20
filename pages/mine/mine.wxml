@@ -1,0 +1,76 @@
+<view class="page-container mine-page">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-avatar-wrap">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/assets/icons/tab-mine.png'}}" mode="aspectFill" />
+    </view>
+    <view class="user-info" wx:if="{{isLoggedIn}}">
+      <text class="user-name">{{userInfo.nickName || '酒友'}}</text>
+      <view class="member-badge">
+        <text class="member-icon">👑</text>
+        <text class="member-text">{{memberLevelText}}</text>
+      </view>
+    </view>
+    <view class="user-info" wx:else>
+      <button class="login-btn" bindtap="onLogin">点击登录</button>
+      <text class="login-hint">登录后享受更多权益</text>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="order-section card">
+    <view class="section-head" bindtap="goOrderList" data-status="-1">
+      <text class="section-title">我的订单</text>
+      <view class="more-link">
+        <text>全部订单</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="order-shortcuts">
+      <view class="shortcut-item" bindtap="goOrderList" data-status="0">
+        <text class="shortcut-icon">💰</text>
+        <text class="shortcut-text">待支付</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-status="1">
+        <text class="shortcut-icon">📦</text>
+        <text class="shortcut-text">待配送</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-status="2">
+        <text class="shortcut-icon">🚚</text>
+        <text class="shortcut-text">配送中</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-status="3">
+        <text class="shortcut-icon">✅</text>
+        <text class="shortcut-text">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section card">
+    <view class="menu-item" bindtap="goPage" data-url="/pages/coupon/coupon">
+      <text class="menu-icon">🎫</text>
+      <text class="menu-text">我的优惠券</text>
+      <text class="menu-extra" wx:if="{{couponCount > 0}}">{{couponCount}}张可用</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/address/list">
+      <text class="menu-icon">📍</text>
+      <text class="menu-text">收货地址</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onContactService">
+      <text class="menu-icon">💬</text>
+      <text class="menu-text">联系客服</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 客服按钮（隐藏的真实客服按钮） -->
+  <button class="hidden-contact-btn" open-type="contact" session-from="mine-page">联系客服</button>
+</view>

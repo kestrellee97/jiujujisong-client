@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "确认订单",
+  "usingComponents": {
+    "price-bar": "/components/price-bar/price-bar"
+  }
+}

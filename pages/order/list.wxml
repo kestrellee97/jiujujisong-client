@@ -1,0 +1,50 @@
+<view class="page-container order-list-page">
+  <!-- 状态Tab -->
+  <view class="status-tabs">
+    <view 
+      class="tab-item {{activeTab === item.value ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="value"
+      bindtap="onTabChange"
+      data-value="{{item.value}}"
+    >
+      <text class="tab-text">{{item.label}}</text>
+      <view class="tab-line" wx:if="{{activeTab === item.value}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view 
+    scroll-y 
+    class="order-scroll"
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscrolltolower="loadMore"
+    refresher-enabled
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="order-list">
+      <order-card 
+        wx:for="{{orders}}" 
+        wx:key="_id" 
+        order="{{item}}"
+        bind:cancel="onCancelOrder"
+        bind:pay="onPayOrder"
+        bind:reorder="onReorder"
+      />
+    </view>
+
+    <empty-state 
+      wx:if="{{!loading && orders.length === 0}}" 
+      icon="📋"
+      title="暂无订单"
+      desc="快去下单品尝美酒吧"
+      actionText="去逛逛"
+      bind:action="goShopping"
+    />
+
+    <view class="load-more" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{noMore && orders.length > 0}}">— 没有更多了 —</view>
+  </scroll-view>
+</view>

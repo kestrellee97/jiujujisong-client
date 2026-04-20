@@ -1,0 +1,109 @@
+.product-card {
+  background: var(--color-bg-card, #1E2A4A);
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+}
+
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-tag {
+  position: absolute;
+  top: 12rpx;
+  left: 0;
+  padding: 4rpx 16rpx;
+  font-size: 20rpx;
+  color: #1A1A2E;
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-radius: 0 16rpx 16rpx 0;
+}
+
+.card-info {
+  padding: 16rpx 20rpx 20rpx;
+}
+
+.card-name {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  line-height: 1.4;
+  height: 74rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-spec {
+  font-size: 22rpx;
+  color: #A0A0B8;
+  margin-top: 8rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.card-price {
+  display: flex;
+  align-items: baseline;
+  color: #D4A574;
+  font-weight: 700;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.price-integer {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.price-decimal {
+  font-size: 22rpx;
+}
+
+.card-add-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card-add-btn:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.add-icon {
+  font-size: 32rpx;
+  color: #1A1A2E;
+  font-weight: 700;
+  line-height: 1;
+}

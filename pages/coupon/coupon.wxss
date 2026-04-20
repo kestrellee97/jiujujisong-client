@@ -1,0 +1,43 @@
+.coupon-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Tab */
+.coupon-tabs {
+  display: flex;
+  background: var(--color-bg-secondary);
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #A0A0B8;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #D4A574;
+  font-weight: 600;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: linear-gradient(135deg, #D4A574 0%, #B8885A 100%);
+  border-radius: 4rpx;
+}
+
+/* 优惠券列表 */
+.coupon-list {
+  padding: 24rpx;
+  flex: 1;
+}
